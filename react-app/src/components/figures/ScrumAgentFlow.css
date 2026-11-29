@@ -1,0 +1,55 @@
+/* ScrumAgentFlow: self-contained styles, prefixed saf-, so the figure can be
+   copied into another course site with its .tsx file and nothing else.
+   Colours read the host site's tokens when they exist and fall back otherwise. */
+.saf {
+  --saf-ink: var(--ink, #141414);
+  --saf-mute: var(--text-muted, #5d5d58);
+  --saf-line: var(--ink-2, #2a2a28);
+  --saf-box: var(--card, #ffffff);
+  --saf-lane: #f1f1ee;
+  --saf-lane2: #e6e6e1;
+  --saf-code: #d8d8d4;
+  --saf-agent: #ffe600;
+  --saf-ret: #b3261e;
+  margin: 12px 0 8px;
+}
+.saf-scroll { overflow-x: auto; border-top: 2px solid var(--saf-ink); padding-top: 6px; }
+.saf-svg { display: block; width: 100%; min-width: 980px; height: auto; font-family: inherit; }
+.saf-lane { fill: var(--saf-lane); }
+.saf-lane.alt { fill: var(--saf-lane2); }
+.saf-lane-label { font-size: 14px; font-weight: 700; fill: var(--saf-ink); }
+.saf-lane-sub { font-size: 12px; fill: var(--saf-mute); }
+.saf-stage { font-size: 13px; font-weight: 700; fill: var(--saf-ink); }
+.saf-band rect { fill: var(--saf-box); stroke: var(--saf-ink); stroke-width: 1.2; }
+.saf-band text { font-size: 12.5px; fill: var(--saf-ink); }
+.saf-band.loop rect { fill: var(--saf-agent); stroke: #141414; }
+.saf-band.loop text { fill: #141414; font-weight: 600; }
+.saf-node rect { fill: var(--saf-box); stroke: var(--saf-line); stroke-width: 1.4; }
+.saf-node.code rect { fill: var(--saf-code); }
+.saf-node.agent rect { fill: var(--saf-agent); stroke: #141414; }
+.saf-node .t { font-size: 14px; font-weight: 700; fill: var(--saf-ink); }
+.saf-node .s { font-size: 12px; fill: var(--saf-mute); }
+.saf-node.agent .t { fill: #141414; }
+.saf-node.agent .s { fill: #3b3b30; }
+.saf-node:hover rect, .saf-node:focus rect, .saf-band:focus rect { stroke-width: 3; }
+.saf-node:focus, .saf-band:focus, .saf-edge:focus { outline: none; }
+.saf-svg a .saf-node { cursor: pointer; }
+.saf-line { fill: none; stroke: var(--saf-line); stroke-width: 1.5; }
+.saf-line.ret { stroke: var(--saf-ret); stroke-dasharray: 6 5; }
+.saf-hit { fill: none; stroke: transparent; stroke-width: 14; }
+.saf-edge:hover .saf-line, .saf-edge:focus .saf-line { stroke-width: 3; }
+.saf-note { font-size: 12px; fill: var(--saf-ret); font-weight: 500; }
+.saf-hint { font-size: 0.85rem; color: var(--saf-mute); margin: 8px 0 0; }
+.saf-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; font-size: 0.88rem; align-items: center; }
+.saf-legend .sw { display: inline-block; width: 24px; height: 15px; border: 1.4px solid var(--saf-line); border-radius: 3px; vertical-align: -3px; margin-right: 7px; background: var(--saf-box); }
+.saf-legend .sw.code { background: var(--saf-code); }
+.saf-legend .sw.agent { background: var(--saf-agent); border-color: #141414; }
+.saf-legend .sw.board { border-radius: 8px; }
+.saf-legend .sw.ret { border: 0; border-top: 2px dashed var(--saf-ret); height: 0; width: 28px; border-radius: 0; vertical-align: 4px; }
+.saf-tip {
+  position: fixed; z-index: 50; max-width: 320px; pointer-events: none;
+  background: #141414; color: #fff; padding: 10px 12px; border-radius: 6px;
+  font-size: 0.88rem; line-height: 1.45; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.saf-tip b { display: block; margin-bottom: 2px; }
+.saf-tip em { display: block; margin-top: 4px; opacity: 0.8; }
