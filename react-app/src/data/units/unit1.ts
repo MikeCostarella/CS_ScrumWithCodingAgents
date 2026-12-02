@@ -75,6 +75,7 @@ export const UNIT1: UnitDef = {
         { id: "verify-existing", text: "Verify mode: checking an organization that already exists" },
         { id: "end-of-term", text: "End of term: read-only members, archived repos, a record that stays" },
       ],
+      figure: "setup",
       resources: ["gh-orgs", "gh-teams", "gh-education", "gh-template", "gh-rulesets", "gh-rulesets-create", "gh-projects", "gh-cli", "ucsb-guide"],
       labs: [
         {

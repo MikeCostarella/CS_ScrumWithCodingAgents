@@ -48,7 +48,9 @@ export default function HomePage() {
           One sprint, read left to right. People decide and review, coding agents do the work
           inside a brief, and the repository and the Scrum board record every step. The two bands
           on top line up the Scrum events with the agentic loop they already cover. Every module
-          covers part of this diagram; <a href="#/flow">open it full width</a>.
+          covers part of this diagram; <a href="#/flow">open it full width</a>. Setting up a new
+          group and its project before the first sprint has a diagram of its own,{" "}
+          <a href="#/setup">Sprint 0</a>.
         </p>
         <ScrumAgentFlow />
       </section>

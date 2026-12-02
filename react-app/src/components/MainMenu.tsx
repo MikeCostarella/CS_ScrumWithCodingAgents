@@ -63,6 +63,7 @@ export default function MainMenu() {
             {section === "view" && (
               <div className="acc-body">
                 <a href="#/">Home</a>
+                <a href="#/setup">Sprint 0: set up the group</a>
                 <a href="#/flow">The flow, full width</a>
                 <a href="#/search">Search the course</a>
                 <a href="#/syllabus">Syllabus &amp; lab sittings</a>

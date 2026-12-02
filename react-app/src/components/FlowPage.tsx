@@ -10,6 +10,8 @@ export default function FlowPage() {
         Read it left to right. People decide and review, coding agents do the work inside a brief,
         and the repository and the Scrum board record every step. The two bands on top line up the
         Scrum events with the agentic loop: each event already covers one of the loop's steps.
+        It starts at a Backlog that already exists; how the group, its repository and its board
+        get set up the first time is <a href="#/setup">Sprint 0</a>.
       </p>
       <ScrumAgentFlow />
       <section id="three-rules">

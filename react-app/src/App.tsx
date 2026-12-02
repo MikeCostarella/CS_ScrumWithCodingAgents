@@ -11,6 +11,7 @@ import BuildStamp from "./components/BuildStamp";
 import MainMenu from "./components/MainMenu";
 import ReadAloud from "./components/ReadAloud";
 import FlowPage from "./components/FlowPage";
+import SetupPage from "./components/SetupPage";
 import { MODULE_BY_ID, UNITS, validateRegistry } from "./data/modules";
 import { COURSE } from "./data/course";
 
@@ -25,6 +26,7 @@ type Route =
   | { page: "resources" }
   | { page: "glossary" }
   | { page: "flow" }
+  | { page: "setup" }
   | { page: "notes"; id: string }
   | { page: "search"; query: string }
   | { page: "module"; id: string };
@@ -48,6 +50,7 @@ function parseHash(nonce: number): Location {
     if (m && MODULE_BY_ID[m[1]]) return m[2] ? { page: "notes", id: m[1] } : { page: "module", id: m[1] };
     if (path === "#/glossary") return { page: "glossary" };
     if (path === "#/flow") return { page: "flow" };
+    if (path === "#/setup") return { page: "setup" };
     if (path === "#/syllabus") return { page: "syllabus" };
     if (path === "#/resources") return { page: "resources" };
     if (path === "#/search") return { page: "search", query: params.get("q") ?? "" };
@@ -70,6 +73,7 @@ function useLocation(): Location {
 
 const TOP_LINKS: { href: string; label: string; page: Route["page"] }[] = [
   { href: "#/", label: "Home", page: "home" },
+  { href: "#/setup", label: "Sprint 0", page: "setup" },
   { href: "#/flow", label: "The Flow", page: "flow" },
   { href: "#/syllabus", label: "Syllabus", page: "syllabus" },
   { href: "#/resources", label: "Resources", page: "resources" },
@@ -137,7 +141,7 @@ export default function App() {
           ))}
         </aside>
 
-        <main className={"content" + (route.page === "flow" ? " content-wide" : "")}>
+        <main className={"content" + (route.page === "flow" || route.page === "setup" ? " content-wide" : "")}>
           {problems.length > 0 && (
             <div className="callout callout-warning">
               <b>Registry problems ({problems.length})</b>
@@ -157,6 +161,7 @@ export default function App() {
           {route.page === "notes" && <NotesPage mod={MODULE_BY_ID[route.id]} />}
           {route.page === "glossary" && <GlossaryPage />}
           {route.page === "flow" && <FlowPage />}
+          {route.page === "setup" && <SetupPage />}
         </main>
       </div>
 

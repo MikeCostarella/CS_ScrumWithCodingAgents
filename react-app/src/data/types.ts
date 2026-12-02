@@ -66,6 +66,8 @@ export interface ModuleDef {
   /** Every module has at least one lab sitting. */
   labs: LabSession[];
   callouts?: Callout[];
+  /** A course diagram shown after the overview: "setup" is Sprint 0, "sprint" is the flow. */
+  figure?: "setup" | "sprint";
   /** Set when this module ends with a checkpoint. */
   checkpoint?: string;
 }

@@ -38,6 +38,12 @@ Scrum with Coding Agents  --->  Agentic Software Engineering
 self-contained, so the diagram can be copied into another course site as is.
 Pass `links` to make boxes open real files, boards or repositories.
 
+`ScrumSetupFlow.tsx` is its companion, **Sprint 0**: setting up a new group and
+its project on GitHub from nothing (organization, teams, repo from template,
+rulesets, board, apps, verify, invite, first PRs), ending at the Backlog where
+the sprint diagram starts. It shares `ScrumAgentFlow.css`. Live at `#/setup`
+and on Module 2.
+
 ## The site
 
 Built on the course-site pattern: a typed registry in `react-app/src/data`

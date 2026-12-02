@@ -1,4 +1,6 @@
 import CodeBlock from "./CodeBlock";
+import ScrumAgentFlow from "./figures/ScrumAgentFlow";
+import ScrumSetupFlow from "./figures/ScrumSetupFlow";
 import { notesCoverage, notesHref, notesPageHref } from "../data/lectures";
 import { prevNext, unitOf } from "../data/modules";
 import { RESOURCE_BY_ID } from "../data/resources";
@@ -37,6 +39,8 @@ export default function ModulePage({ mod }: { mod: ModuleDef }) {
         {mod.overview.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
+        {mod.figure === "setup" && <ScrumSetupFlow />}
+        {mod.figure === "sprint" && <ScrumAgentFlow />}
       </section>
 
       <section id="topics">
