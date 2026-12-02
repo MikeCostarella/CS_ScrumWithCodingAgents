@@ -33,7 +33,7 @@
 .saf-node.agent .s { fill: #3b3b30; }
 .saf-node:hover rect, .saf-node:focus rect, .saf-band:focus rect { stroke-width: 3; }
 .saf-node:focus, .saf-band:focus, .saf-edge:focus { outline: none; }
-.saf-svg a .saf-node { cursor: pointer; }
+.saf-svg a .saf-node, .saf-node.pick { cursor: pointer; }
 .saf-line { fill: none; stroke: var(--saf-line); stroke-width: 1.5; }
 .saf-line.ret { stroke: var(--saf-ret); stroke-dasharray: 6 5; }
 .saf-hit { fill: none; stroke: transparent; stroke-width: 14; }

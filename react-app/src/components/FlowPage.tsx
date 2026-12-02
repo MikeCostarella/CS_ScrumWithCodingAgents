@@ -1,4 +1,4 @@
-import ScrumAgentFlow from "./figures/ScrumAgentFlow";
+import { SprintFlow } from "./FlowWithActions";
 
 // The course diagram on its own page, at full content width, for teaching from
 // a projector or sharing a link: #/flow.
@@ -13,7 +13,7 @@ export default function FlowPage() {
         It starts at a Backlog that already exists; how the group, its repository and its board
         get set up the first time is <a href="#/setup">Sprint 0</a>.
       </p>
-      <ScrumAgentFlow />
+      <SprintFlow />
       <section id="three-rules">
         <h2>The three rules behind it</h2>
         <ul className="topics">

@@ -20,7 +20,7 @@ export type FlowNodeId =
   | "review" | "devsite" | "done" | "demo" | "release" | "retro" | "actions";
 
 type Lane = "people" | "agent" | "code" | "board";
-interface FlowNode { id: FlowNodeId; col: number; lane: Lane; title: string; sub: string; note: string }
+export interface FlowNode { id: FlowNodeId; col: number; lane: Lane; title: string; sub: string; note: string }
 interface Band { from: number; to: number; label: string; note: string }
 interface Edge { d: string; title: string; note: string; ret?: boolean; label?: [number, number, string] }
 
@@ -53,7 +53,7 @@ const LOOP: Band[] = [
   { from: 6, to: 7, label: "Validate", note: "Tests passing is not the same as doing what was asked. Review checks the result against the acceptance checklist, box by box; the Sprint Review validates the whole sprint." },
 ];
 
-const NODES: FlowNode[] = [
+export const NODES: FlowNode[] = [
   { id: "po", col: 0, lane: "people", title: "Product Owner", sub: "Owns order and goal", note: "Owns the product goal and decides the order of the backlog. Changing the order of the roadmap's themes is a Product Owner decision, made by pull request." },
   { id: "roadmap", col: 0, lane: "code", title: "ROADMAP.md", sub: "Themes as epics", note: "The roadmap lives in the repository. Each theme is an epic issue; its backlog items are the epic's sub-issues. Dates live on the board's Roadmap view." },
   { id: "backlog", col: 0, lane: "board", title: "Backlog", sub: "Epics, sub-issues", note: "Every new issue lands here automatically. The ones near the top are refined: small, ordered, with an acceptance checklist." },
@@ -130,7 +130,14 @@ const EDGES = edges();
 
 interface Tip { title: string; note: string; x: number; y: number; link: boolean }
 
-export default function ScrumAgentFlow({ links = {} }: { links?: Partial<Record<FlowNodeId, string>> }) {
+export default function ScrumAgentFlow({
+  links = {},
+  onSelect,
+}: {
+  links?: Partial<Record<FlowNodeId, string>>;
+  /** When set, clicking a box (or Enter on it) calls this instead of following a link. */
+  onSelect?: (id: FlowNodeId) => void;
+}) {
   const [tip, setTip] = useState<Tip | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
 
@@ -206,13 +213,29 @@ export default function ScrumAgentFlow({ links = {} }: { links?: Partial<Record<
           {NODES.map((n) => {
             const b = box(n.id), url = links[n.id];
             const g = (
-              <g className={"saf-node " + n.lane} {...hover(n.title, n.note, !!url)}>
+              <g
+                className={"saf-node " + n.lane + (onSelect ? " pick" : "")}
+                {...hover(n.title, n.note, !!url || !!onSelect)}
+                {...(onSelect
+                  ? {
+                      role: "button",
+                      "aria-label": `${n.title}: details and actions`,
+                      onClick: () => onSelect(n.id),
+                      onKeyDown: (e: React.KeyboardEvent) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          onSelect(n.id);
+                        }
+                      },
+                    }
+                  : {})}
+              >
                 <rect x={b.l} y={b.t} width={W} height={H} rx={n.lane === "board" ? 14 : 4} />
                 <text className="t" x={b.cx} y={b.t + 25} textAnchor="middle">{n.title}</text>
                 <text className="s" x={b.cx} y={b.t + 44} textAnchor="middle">{n.sub}</text>
               </g>
             );
-            return url ? <a key={n.id} href={url} target="_blank" rel="noreferrer">{g}</a> : <g key={n.id}>{g}</g>;
+            return url && !onSelect ? <a key={n.id} href={url} target="_blank" rel="noreferrer">{g}</a> : <g key={n.id}>{g}</g>;
           })}
         </svg>
       </div>
@@ -220,7 +243,9 @@ export default function ScrumAgentFlow({ links = {} }: { links?: Partial<Record<
       <p className="saf-hint">
         Hover over (or tab to) any box, band or arrow for what happens there. Where the window is
         narrow, scroll the diagram sideways to see the whole sprint.
-        {hasLinks && " Boxes with a link open the real file, board or repository."}
+        {onSelect
+          ? " Click a box for its details and the GitHub actions that do it."
+          : hasLinks && " Boxes with a link open the real file, board or repository."}
       </p>
       <div className="saf-legend">
         <span><i className="sw" />A person or a Scrum role</span>
@@ -234,7 +259,7 @@ export default function ScrumAgentFlow({ links = {} }: { links?: Partial<Record<
         <div className="saf-tip" role="tooltip" style={tipStyle}>
           <b>{tip.title}</b>
           {tip.note}
-          {tip.link && <em>Click to open.</em>}
+          {tip.link && <em>{onSelect ? "Click for details and GitHub actions." : "Click to open."}</em>}
         </div>
       )}
     </div>

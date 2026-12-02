@@ -44,6 +44,15 @@ rulesets, board, apps, verify, invite, first PRs), ending at the Backlog where
 the sprint diagram starts. It shares `ScrumAgentFlow.css`. Live at `#/setup`
 and on Module 2.
 
+Both diagrams take an `onSelect` prop. On this site every box opens a
+details-and-actions panel (`FlowActionsDialog.tsx`, data in
+`src/data/flowActions.ts`): the steps, links into GitHub pre-filled where
+GitHub allows it (new repo from template, new issue, pull request, release),
+the `gh` commands for PowerShell, the checks, and an agent brief for the steps
+an agent may do. The reader's organization, repo and template are typed once
+and kept in the browser. The Sprint 0 page also opens a pre-filled
+"Set up ORG" issue with one checkbox per box.
+
 ## The site
 
 Built on the course-site pattern: a typed registry in `react-app/src/data`

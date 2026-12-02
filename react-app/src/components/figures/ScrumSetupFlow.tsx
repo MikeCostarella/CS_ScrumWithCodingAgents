@@ -21,7 +21,7 @@ export type SetupNodeId =
   | "board" | "fields" | "rabbit" | "verify" | "members" | "agents" | "firstpr" | "backlog";
 
 type Lane = "people" | "agent" | "code" | "board";
-interface FlowNode { id: SetupNodeId; col: number; lane: Lane; title: string; sub: string; note: string }
+export interface FlowNode { id: SetupNodeId; col: number; lane: Lane; title: string; sub: string; note: string }
 interface Band { from: number; to: number; label: string; note: string }
 interface Edge { d: string; title: string; note: string; ret?: boolean; label?: [number, number, string] }
 
@@ -50,7 +50,7 @@ const CHECK: Band[] = [
   { from: 8, to: 8, label: "Prove the gate", note: "Setup is not done when the script says so. It is done when a direct push to master has been refused and every member has merged a first pull request through the gate." },
 ];
 
-const NODES: FlowNode[] = [
+export const NODES: FlowNode[] = [
   { id: "owner", col: 0, lane: "people", title: "Org owner", sub: "Instructor or lead", note: "Whoever starts the group, an instructor for a class or a lead for a team, is an owner of the organization. Keep owners to two or three; everyone else gets access through a team." },
   { id: "org", col: 0, lane: "code", title: "Organization", sub: "One per class or team", note: "One organization per class or team holds the people, the product repo, the board and the record of every sprint, and is archived at the end without touching the next group. Public or private matters: rulesets on a private repo need a paid plan, which teachers can get free through GitHub Education." },
   { id: "roles", col: 1, lane: "people", title: "Scrum roles", sub: "Who plays which", note: "Decide who is the Product Owner, the Scrum Master, the developers and, if the class has them, the sprint teams. Roles are about decisions, not permissions; the teams turn them into permissions." },
@@ -111,7 +111,14 @@ const EDGES = edges();
 
 interface Tip { title: string; note: string; x: number; y: number; link: boolean }
 
-export default function ScrumSetupFlow({ links = {} }: { links?: Partial<Record<SetupNodeId, string>> }) {
+export default function ScrumSetupFlow({
+  links = {},
+  onSelect,
+}: {
+  links?: Partial<Record<SetupNodeId, string>>;
+  /** When set, clicking a box (or Enter on it) calls this instead of following a link. */
+  onSelect?: (id: SetupNodeId) => void;
+}) {
   const [tip, setTip] = useState<Tip | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
 
@@ -187,13 +194,29 @@ export default function ScrumSetupFlow({ links = {} }: { links?: Partial<Record<
           {NODES.map((n) => {
             const b = box(n.id), url = links[n.id];
             const g = (
-              <g className={"saf-node " + n.lane} {...hover(n.title, n.note, !!url)}>
+              <g
+                className={"saf-node " + n.lane + (onSelect ? " pick" : "")}
+                {...hover(n.title, n.note, !!url || !!onSelect)}
+                {...(onSelect
+                  ? {
+                      role: "button",
+                      "aria-label": `${n.title}: details and actions`,
+                      onClick: () => onSelect(n.id),
+                      onKeyDown: (e: React.KeyboardEvent) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          onSelect(n.id);
+                        }
+                      },
+                    }
+                  : {})}
+              >
                 <rect x={b.l} y={b.t} width={W} height={H} rx={n.lane === "board" ? 14 : 4} />
                 <text className="t" x={b.cx} y={b.t + 25} textAnchor="middle">{n.title}</text>
                 <text className="s" x={b.cx} y={b.t + 44} textAnchor="middle">{n.sub}</text>
               </g>
             );
-            return url ? <a key={n.id} href={url} target="_blank" rel="noreferrer">{g}</a> : <g key={n.id}>{g}</g>;
+            return url && !onSelect ? <a key={n.id} href={url} target="_blank" rel="noreferrer">{g}</a> : <g key={n.id}>{g}</g>;
           })}
         </svg>
       </div>
@@ -201,7 +224,9 @@ export default function ScrumSetupFlow({ links = {} }: { links?: Partial<Record<
       <p className="saf-hint">
         Hover over (or tab to) any box, band or arrow for what happens there. Where the window is
         narrow, scroll the diagram sideways to see the whole setup.
-        {hasLinks && " Boxes with a link open the real file, board or repository."}
+        {onSelect
+          ? " Click a box for its details and the GitHub actions that do it."
+          : hasLinks && " Boxes with a link open the real file, board or repository."}
       </p>
       <div className="saf-legend">
         <span><i className="sw" />A person or a Scrum role</span>
@@ -215,7 +240,7 @@ export default function ScrumSetupFlow({ links = {} }: { links?: Partial<Record<
         <div className="saf-tip" role="tooltip" style={tipStyle}>
           <b>{tip.title}</b>
           {tip.note}
-          {tip.link && <em>Click to open.</em>}
+          {tip.link && <em>{onSelect ? "Click for details and GitHub actions." : "Click to open."}</em>}
         </div>
       )}
     </div>

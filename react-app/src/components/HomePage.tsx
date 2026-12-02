@@ -1,5 +1,5 @@
 import { COURSE } from "../data/course";
-import ScrumAgentFlow from "./figures/ScrumAgentFlow";
+import { SprintFlow } from "./FlowWithActions";
 import {
   LAB_COUNT,
   LAB_HOURS,
@@ -52,7 +52,7 @@ export default function HomePage() {
           group and its project before the first sprint has a diagram of its own,{" "}
           <a href="#/setup">Sprint 0</a>.
         </p>
-        <ScrumAgentFlow />
+        <SprintFlow />
       </section>
 
       <section id="product">

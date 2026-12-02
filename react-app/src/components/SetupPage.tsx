@@ -1,4 +1,5 @@
-import ScrumSetupFlow from "./figures/ScrumSetupFlow";
+import { SetupFlow, SetupIssueLink } from "./FlowWithActions";
+import { TargetFields } from "./FlowActionsDialog";
 
 // Sprint 0 on its own page, at full content width: #/setup. The companion to
 // the sprint diagram on #/flow, which starts where this one ends.
@@ -14,7 +15,19 @@ export default function SetupPage() {
         <a href="#/flow">the sprint diagram</a> begins. Module 2,{" "}
         <a href="#/m/m02">Set up the organization from scratch</a>, works through it as a lab.
       </p>
-      <ScrumSetupFlow />
+      <section id="your-org" className="fa-page-target">
+        <h2>Your organization</h2>
+        <p>
+          Every box opens its steps, the GitHub pages that do it (pre-filled where GitHub allows),
+          the <code>gh</code> commands, the checks, and a brief for a coding agent where an agent may
+          do the step. Fill these in once; this browser remembers them.
+        </p>
+        <TargetFields />
+        <p>
+          Track Sprint 0 like any other work: <SetupIssueLink />
+        </p>
+      </section>
+      <SetupFlow />
       <section id="setup-rules">
         <h2>The three rules behind it</h2>
         <ul className="topics">
