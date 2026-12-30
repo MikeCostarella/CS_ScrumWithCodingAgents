@@ -8,6 +8,7 @@ import ResourcesPage from "./components/ResourcesPage";
 import SearchPage from "./components/SearchPage";
 import SearchBox from "./components/SearchBox";
 import BuildStamp from "./components/BuildStamp";
+import CopyLink from "./components/CopyLink";
 import MainMenu from "./components/MainMenu";
 import ReadAloud from "./components/ReadAloud";
 import FlowPage from "./components/FlowPage";
@@ -120,6 +121,7 @@ export default function App() {
             </a>
           ))}
         </nav>
+        <CopyLink />
         <BuildStamp />
       </header>
 

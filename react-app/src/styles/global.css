@@ -730,3 +730,18 @@ h2 { font-size: 1.18rem; margin: 0 0 10px; }
 @media (max-width: 700px) { .fa-target { grid-template-columns: 1fr; } }
 .fa-panel .step-cmd { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 78px; }
 .fa-link { max-width: 100%; }
+
+/* ------------------------------------------------------------ copy link */
+/* Fleet standard copy-link-query: the masthead button that copies a link to
+   this page (and the section being read) with no "#" in it. */
+.copy-link {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  background: none; border: 1px solid rgba(255,255,255,0.35); color: var(--brand-ink);
+  border-radius: 6px; font: inherit; font-size: 0.8rem; padding: 4px 10px;
+  cursor: pointer; white-space: nowrap;
+}
+.copy-link:hover, .copy-link.done { background: rgba(255,255,255,0.12); }
+@media (max-width: 860px) {
+  .copy-link { padding: 4px 8px; }
+  .copy-link:not(.done) .copy-link-text { display: none; }
+}

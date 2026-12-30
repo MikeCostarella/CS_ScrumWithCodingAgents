@@ -5,6 +5,7 @@ import "./styles/tokens.css";
 import "./styles/global.css";
 import "./styles/readaloud.css";
 import { registerSW } from "virtual:pwa-register";
+import { adoptQueryLink } from "./lib/shareLink";
 
 // Show a new version as soon as it is downloaded (fleet standard pwa-update).
 // With registerType 'autoUpdate' this reloads the page once the new copy has
@@ -37,6 +38,10 @@ registerSW({
     window.setInterval(check, 10 * 60 * 1000);
   },
 });
+
+// A link copied with Copy link has no "#" in it (fleet standard copy-link-query).
+// Turn it back into the site's own "#" address before anything reads it.
+adoptQueryLink();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
