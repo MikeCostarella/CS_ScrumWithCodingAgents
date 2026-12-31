@@ -1,6 +1,6 @@
 # License
 
-Scrum with Coding Agents — course design and site
+Scrum with GitHub and Coding Agents — course design and site
 Copyright © 2026 Mike Costarella
 
 This repository is under two licenses, one for the course content and one for code.
@@ -17,7 +17,7 @@ is licensed under the
 You may copy, adapt, and teach from this material, including at another
 institution, as long as you:
 
-- **Attribute** it: "Scrum with Coding Agents by Mike Costarella", with a link to
+- **Attribute** it: "Scrum with GitHub and Coding Agents by Mike Costarella", with a link to
   https://mikecostarella.github.io/CS_ScrumWithCodingAgents/ and to the license,
   and say whether you changed it.
 - **Do not use it commercially** — for example, selling it or using it in a paid

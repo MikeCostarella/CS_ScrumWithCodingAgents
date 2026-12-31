@@ -17,7 +17,7 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.png", "icons/apple-touch-icon.png"],
       manifest: {
-        name: "Scrum with Coding Agents",
+        name: "Scrum with GitHub and Coding Agents",
         short_name: "Scrum + Agents",
         description:
           "Running a software team on GitHub where coding agents do much of the work and Scrum keeps track of all of it.",

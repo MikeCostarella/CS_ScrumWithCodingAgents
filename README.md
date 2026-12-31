@@ -1,4 +1,4 @@
-# Scrum with Coding Agents
+# Scrum with GitHub and Coding Agents
 
 A short, self-directed course on running a software team on GitHub where
 coding agents do much of the work and Scrum keeps track of all of it.
@@ -28,8 +28,8 @@ step also has a verify form, for organizations that already exist.
 Software Tools and Practices  (where the process was first practiced)
               |
               v
-Scrum with Coding Agents  --->  Agentic Software Engineering
-   (the team process)              (the agents themselves)
+Scrum with GitHub and Coding Agents  --->  Agentic Software Engineering
+   (the team process)                         (the agents themselves)
 ```
 
 ## The diagram

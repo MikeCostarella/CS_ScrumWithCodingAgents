@@ -3,9 +3,9 @@
 
 export const COURSE = {
   repo: "CS_ScrumWithCodingAgents",
-  title: "Scrum with Coding Agents",
-  heading: "Scrum with Coding Agents",
-  siteTitle: "Scrum with Coding Agents",
+  title: "Scrum with GitHub and Coding Agents",
+  heading: "Scrum with GitHub and Coding Agents",
+  siteTitle: "Scrum with GitHub and Coding Agents",
   tagline:
     "Self-directed · Running a software team on GitHub where coding agents do much of the work and Scrum keeps track of all of it",
   audience:
